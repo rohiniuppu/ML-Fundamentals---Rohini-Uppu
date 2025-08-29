@@ -1,0 +1,236 @@
+FROM CODE6:
+I created dataset as per give example of code instead of downloading. It has a mix of numbers and categories..
+I built two prediction problems:
+One where I try to predict a number (regression).
+One where I try to predict a category (classification: Low/Medium/High).
+I did the usual data prep → encoded categories, scaled numbers, and split into training & testing sets.
+the models in the code are:
+For regression (predicting numbers): Linear, Ridge, Lasso, ElasticNet, Decision Tree, Random Forest, Gradient Boosting, SVM, KNN.
+For classification (predicting categories): Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, SVM, KNN, Naive Bayes.
+learned from this 
+Tree-based models (Random Forest, Gradient Boosting) gave the strongest performance for both regression and classification.
+Linear models (like Linear Regression, Logistic Regression) were simpler and easier to interpret, but not as powerful on this dataset.
+Cross-validation helped me check whether results are stable, not just luck from one split.
+Hyperparameter tuning (with GridSearch) showed that even the best models can be improved if we carefully pick their settings.
+Feature importance revealed which features mattered the most, so the model isn’t just a black box.
+<!-- Algorithm  Train MSE  Test MSE  Train R²  Test R²  CV R² Mean  CV R² Std
+        Linear Regression     0.2341    0.2449    0.9765   0.9802      0.9755     0.0045
+         Ridge Regression     0.2341    0.2451    0.9765   0.9802      0.9755     0.0045
+         Lasso Regression     0.2877    0.3094    0.9711   0.9750      0.9703     0.0042
+              Elastic Net     0.2962    0.3326    0.9702   0.9731      0.9694     0.0043
+            Decision Tree     0.0000    1.6925    1.0000   0.8633      0.8429     0.0082
+            Random Forest     0.0959    0.6871    0.9904   0.9445      0.9301     0.0052
+        Gradient Boosting     0.1816    0.4623    0.9817   0.9627      0.9542     0.0020
+Support Vector Regression     0.4398    0.7729    0.9558   0.9376      0.9316     0.0063
+      K-Nearest Neighbors     0.9831    1.8584    0.9011   0.8499      0.8288     0.0099
+ -->
+ this is the o/p dataset
+ in the o/p plotting it shown regression algorith performance (test r2)
+ classification algorithm performance (test accuracy)
+ regression :Training vs testing
+ classification :Training vs testing
+
+ and another o/p is feature importance of classification and regression
+Output:
+<!-- Dataset Overview:
+==================================================
+Dataset shape: (1500, 12)
+Features: ['feature_1', 'feature_2', 'feature_3', 'feature_4', 'feature_5', 'categorical_1_A', 'categorical_1_B', 'categorical_1_C', 'categorical_2_X', 'categorical_2_Y']
+Regression target range: -7.86 to 12.87
+Classification target distribution:
+classification_target
+Medium    1052
+High       266
+Low        182
+Name: count, dtype: int64
+
+Training set size: (1200, 10)
+Test set size: (300, 10)
+
+============================================================
+REGRESSION ALGORITHMS
+============================================================
+
+Training Linear Regression...
+ Test R²: 0.9802
+ Test MSE: 0.2449
+ CV R² Mean: 0.9755 (±0.0045)
+
+Training Ridge Regression...
+ Test R²: 0.9802
+ Test MSE: 0.2451
+ CV R² Mean: 0.9755 (±0.0045)
+
+Training Lasso Regression...
+ Test R²: 0.9750
+ Test MSE: 0.3094
+ CV R² Mean: 0.9703 (±0.0042)
+
+Training Elastic Net...
+ Test R²: 0.9731
+ Test MSE: 0.3326
+ CV R² Mean: 0.9694 (±0.0043)
+
+Training Decision Tree...
+ Test R²: 0.8633
+ Test MSE: 1.6925
+ CV R² Mean: 0.8429 (±0.0082)
+
+Training Random Forest...
+ Test R²: 0.9445
+ Test MSE: 0.6871
+ CV R² Mean: 0.9301 (±0.0052)
+
+Training Gradient Boosting...
+ Test R²: 0.9627
+ Test MSE: 0.4623
+ CV R² Mean: 0.9542 (±0.0020)
+
+Training Support Vector Regression...
+ Test R²: 0.9376
+ Test MSE: 0.7729
+ CV R² Mean: 0.9316 (±0.0063)
+
+Training K-Nearest Neighbors...
+ Test R²: 0.8499
+ Test MSE: 1.8584
+ CV R² Mean: 0.8288 (±0.0099)
+
+Regression Results Summary:
+================================================================================
+                Algorithm  Train MSE  Test MSE  Train R²  Test R²  CV R² Mean  CV R² Std
+        Linear Regression     0.2341    0.2449    0.9765   0.9802      0.9755     0.0045
+         Ridge Regression     0.2341    0.2451    0.9765   0.9802      0.9755     0.0045
+         Lasso Regression     0.2877    0.3094    0.9711   0.9750      0.9703     0.0042
+              Elastic Net     0.2962    0.3326    0.9702   0.9731      0.9694     0.0043
+            Decision Tree     0.0000    1.6925    1.0000   0.8633      0.8429     0.0082
+            Random Forest     0.0959    0.6871    0.9904   0.9445      0.9301     0.0052
+        Gradient Boosting     0.1816    0.4623    0.9817   0.9627      0.9542     0.0020
+Support Vector Regression     0.4398    0.7729    0.9558   0.9376      0.9316     0.0063
+      K-Nearest Neighbors     0.9831    1.8584    0.9011   0.8499      0.8288     0.0099
+
+============================================================
+CLASSIFICATION ALGORITHMS
+============================================================
+
+Training Logistic Regression...
+ Test Accuracy: 0.9167
+ CV Accuracy Mean: 0.9517 (±0.0133)
+
+Training Decision Tree...
+ Test Accuracy: 0.8567
+ CV Accuracy Mean: 0.8500 (±0.0095)
+
+Training Random Forest...
+ Test Accuracy: 0.8667
+ CV Accuracy Mean: 0.8933 (±0.0155)
+
+Training Gradient Boosting...
+ Test Accuracy: 0.8967
+ CV Accuracy Mean: 0.9067 (±0.0155)
+
+Training Support Vector Machine...
+ Test Accuracy: 0.8800
+ CV Accuracy Mean: 0.9200 (±0.0031)
+
+Training K-Nearest Neighbors...
+ Test Accuracy: 0.7900
+ CV Accuracy Mean: 0.8325 (±0.0178)
+
+Training Naive Bayes...
+ Test Accuracy: 0.8467
+ CV Accuracy Mean: 0.8617 (±0.0125)
+
+Classification Results Summary:
+======================================================================
+             Algorithm  Train Accuracy  Test Accuracy  CV Accuracy Mean  CV Accuracy Std
+   Logistic Regression          0.9617         0.9167            0.9517           0.0133
+         Decision Tree          1.0000         0.8567            0.8500           0.0095
+         Random Forest          1.0000         0.8667            0.8933           0.0155
+     Gradient Boosting          0.9975         0.8967            0.9067           0.0155
+Support Vector Machine          0.9592         0.8800            0.9200           0.0031
+   K-Nearest Neighbors          0.9108         0.7900            0.8325           0.0178
+           Naive Bayes          0.8742         0.8467            0.8617           0.0125
+
+Best Regression Model: Linear Regression
+ - Test R²: 0.9802
+ - Test MSE: 0.2449
+
+Best Classification Model: Logistic Regression
+ - Test Accuracy: 0.9167
+
+Detailed Classification Report for Logistic Regression:
+--------------------------------------------------
+              precision    recall  f1-score   support
+
+        High       0.96      0.82      0.88        55
+         Low       0.92      0.78      0.85        46
+      Medium       0.91      0.97      0.94       199
+
+    accuracy                           0.92       300
+   macro avg       0.93      0.86      0.89       300
+weighted avg       0.92      0.92      0.91       300
+
+
+Confusion Matrix:
+[[ 45   0  10]
+ [  0  36  10]
+ [  2   3 194]]
+
+============================================================
+HYPERPARAMETER TUNING EXAMPLE
+============================================================
+Tuning Random Forest Regressor...
+Best parameters: {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 200}
+Best CV score: 0.9306
+Tuned model Test R²: 0.9443
+
+Tuning Random Forest Classifier...
+Best parameters: {'max_depth': None, 'min_samples_split': 10, 'n_estimators': 50}
+Best CV score: 0.8967
+Tuned model Test Accuracy: 0.8600
+
+============================================================
+ALGORITHM PERFORMANCE VISUALIZATION
+============================================================
+
+============================================================
+FEATURE IMPORTANCE ANALYSIS
+============================================================
+Feature Importance from Random Forest:
+        Feature  Regression_Importance  Classification_Importance
+      feature_2                 0.4824                     0.3514
+      feature_1                 0.4092                     0.3400
+      feature_3                 0.0538                     0.1076
+      feature_4                 0.0292                     0.0845
+      feature_5                 0.0199                     0.0806
+categorical_1_C                 0.0013                     0.0084
+categorical_1_A                 0.0013                     0.0077
+categorical_1_B                 0.0012                     0.0074
+categorical_2_X                 0.0009                     0.0068
+categorical_2_Y                 0.0009                     0.0055
+
+============================================================
+ALGORITHM SELECTION GUIDELINES
+============================================================
+Linear Regression: Best for: Linear relationships, interpretability, baseline models.
+Ridge/Lasso: Best for: Regularization, feature selection (Lasso), handling multicollinearity.
+Decision Trees: Best for: Interpretability, non-linear patterns, handling missing values.
+Random Forest: Best for: Robust performance, feature importance, handling noise.
+Gradient Boosting: Best for: High performance, complex patterns, competitions.
+SVM: Best for: High-dimensional data, non-linear patterns with kernels.
+KNN: Best for: Simple implementation, local patterns, recommendation systems.
+Naive Bayes: Best for: Text classification, categorical features, speed.
+
+============================================================
+ALGORITHM COMPARISON SUMMARY
+============================================================
+Best Regression Algorithm: Linear Regression (R² = 0.9802)
+Best Classification Algorithm: Logistic Regression (Accuracy = 0.9167)
+
+Key Takeaways:
+1. Tree-based models (Random Forest, Gradient Boosting) often perform best.
+2. Linear models provide good baselines and interpretability.
+3. Cross-validation helps assess model reliability.
+4. Hyperparameter tuning can significantly improve performance.
+5. Feature importance helps explain model decisions. -->

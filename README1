@@ -1,0 +1,36 @@
+FROM CODE1:
+NumPy example code1:
+how to create array, what are properties and some operations 
+some functions like(zeros(),ones())
+and i learntn indexing and slicing in array
+matrix operations also how to store in array format 
+
+my output
+
+<!-- 1D Array: [1 2 3 4 5]
+2D Array:
+ [[1 2 3]
+ [4 5 6]]
+Shape of 2D array: (2, 3)
+Data type: int64
+Number of dimensions: 2
+Mean: 30.0
+Standard deviation: 14.142135623730951
+Sum: 150
+Zeros array:
+ [[0. 0. 0. 0.]
+ [0. 0. 0. 0.]
+ [0. 0. 0. 0.]]
+Random array:
+ [[0.35092551 0.00950106 0.20058081]
+ [0.91230035 0.0148653  0.81299855]
+ [0.28835111 0.74805011 0.67798006]]
+Elements 2 to 5: [2 3 4 5]
+Every second element: [0 2 4 6 8]
+Elements greater than 5: [6 7 8 9]
+Matrix multiplication:
+ [[19 22]
+ [43 50]]
+Element-wise multiplication:
+ [[ 5 12]
+ [21 32]] -->

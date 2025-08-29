@@ -1,0 +1,31 @@
+FROM CODE2:
+NUMPY AND PANDA
+how to write syntax and how to store multiple classses in dictornary
+conversion b/w numpy and panda dataframe
+by that we done some calculations
+
+Implemented and I added some more operations 
+data{
+    Name:
+    Age:
+    salary:
+}
+i got error that i dont have data
+
+# my output
+# <-- NumPy array from DataFrame:
+#  [[   19 50000]
+#  [   21 60000]
+#  [   17 70000]
+#  [   50 55000]
+#  [   40 65000]]
+# DataFrame with NumPy transformations:
+#       Name  Age  Age_normalized  Salary_log
+# 0  Rohini   19       -0.705510   10.819778
+# 1   Bhanu   21       -0.569835   11.002100
+# 2   Lactu   17       -0.841186   11.156251
+# 3   Subbu   50        1.397453   10.915088
+# 4     Uma   40        0.719078   11.082143
+# Correlation between Age and Salary:
+#  [[ 1.         -0.15016481]
+#  [-0.15016481  1.        ]] -->

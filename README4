@@ -1,0 +1,102 @@
+FROM CODE4:
+EDA example
+implementation process
+I first created a sample employee dataset with details like age, income, education, experience, satisfaction level,and department.(as u  given in the example code)
+I made sure the values were realistic (like age between 22–65, income between 30k–1.2L).
+I started with univariate analysis – checking the basic statistics, plotting histograms,KDE curves,and boxplots to understand distributions and outliers.
+Then I analyzed categorical variables like satisfaction and department using bar charts.
+For bivariate analysis, I looked at correlations between numerical variables with heatmaps, scatter plots, and trend lines.
+I also compared categorical vs numerical data (e.g., how income differs by satisfaction or department) using boxplots and violin plots.
+Next, I explored multivariate analysis with pairplots and even 3D scatter plots to see how multiple features interact together.
+I ran statistical tests (ANOVA, Chi-square, Pearson correlation) to confirm relationships instead of just guessing from visuals.
+Finally, I summarized key insights like average income, which department earns more, and what factors correlate strongly with income.
+I also did outlier detection using the IQR method to see how much unusual data exists in each column.
+
+I understand from this is how to build code and cleaning dataset and spotting, handle outliers and missing values
+finally, i understood how to get actionable insights from raw data, not just numbers
+
+in output i got distribution of numerical values and categorical variables
+corelation , scatter plots for bivariate analysis,
+categorical vs numerical variable analysis 
+satisfaction plots
+3D scatter plot of age, experinec and income by satisfactions and education.
+
+<!-- Dataset Overview:
+==================================================
+Dataset shape: (1000, 6)
+
+Data types:
+age                  int64
+income             float64
+education_years      int64
+experience         float64
+satisfaction        object
+department          object
+dtype: object
+
+First 5 rows:
+   age        income  education_years  experience satisfaction department
+0   39  70990.331549               13    0.460962         High         IT
+1   33  63869.505244               15    5.698075       Medium    Finance
+2   41  50894.455549               13    7.931972          Low    Finance
+3   50  40295.948334               15   19.438438       Medium         IT
+4   32  60473.349704               12   12.782766          Low         IT
+
+==================================================
+UNIVARIATE ANALYSIS
+==================================================
+
+Descriptive Statistics for Numerical Variables:
+               age        income  education_years   experience
+count  1000.000000   1000.000000      1000.000000  1000.000000
+mean     35.077000  51639.103824        15.688000     9.945842
+std       9.042834  13846.763667         2.670916     5.048214
+min      22.000000  30000.000000        12.000000     0.000000
+25%      28.000000  40906.374665        14.000000     6.312898
+50%      35.000000  50946.156985        15.500000    10.000923
+75%      41.000000  60933.232655        17.000000    13.334727
+max      65.000000  97896.613518        24.000000    26.215465
+
+Missing values:
+age                0
+income             0
+education_years    0
+experience         0
+satisfaction       0
+department         0
+dtype: int64
+
+==================================================
+BIVARIATE ANALYSIS
+==================================================
+Correlation Matrix:
+                   age  income  education_years  experience
+age              1.000  -0.052            0.024      -0.009
+income          -0.052   1.000           -0.008      -0.060
+education_years  0.024  -0.008            1.000       0.020
+experience      -0.009  -0.060            0.020       1.000
+
+==================================================
+MULTIVARIATE ANALYSIS
+==================================================
+
+Statistical Tests:
+------------------------------
+ANOVA test (Satisfaction vs Income): F-statistic = 2.7572, p-value = 0.0640
+Chi-square test (Satisfaction vs Department): Chi2 = 8.7448, p-value = 0.1884
+Pearson correlation (Education vs Income): r = -0.0081, p-value = 0.7973
+
+==================================================
+EDA SUMMARY INSIGHTS
+==================================================
+1. Average income: $51,639
+2. Income range: $30,000 - $97,897
+3. Strongest correlation with income: experience
+4. Most common satisfaction level: Medium
+5. Department with highest average income: Marketing
+
+Outlier Analysis (using IQR method):
+- age: 4 outliers (0.4%)
+- income: 2 outliers (0.2%)
+- education_years: 19 outliers (1.9%)
+- experience: 3 outliers (0.3%) -->

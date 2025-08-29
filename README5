@@ -1,0 +1,39 @@
+FROM CODE5:
+Feature enginnering flow
+implementation process
+I first created a dataset that looks like employee data with age, income, education, experience, working hours, commute distance, city, department, and job type.
+I made a target variable called satisfaction levels like Low, Medium, High which depends on things like income, commute, and working hours.
+I did basic feature engineering by creating new columns such as:
+    income per hour,
+    experience compared to age,
+    income per year of education,
+    groups like (Young/Mid-Career / Senior),
+    flags for high earners, long commutes, or overtime workers.
+Then I tried advanced feature engineering:
+    created interaction features (like age × experience),
+    made income and age bins,
+    used log transformations for skewed data,
+    added rolling averages to track income trends.
+Next, I encoded categorical features:
+    ordinal ones (like income quartiles) were label-encoded,
+    nominal ones (like city, department) were one-hot encoded.
+I then scaled all numerical features so they are on the same scale (important for ML models).
+Finally, I applied feature selection (F-test) to identify which features are most important in predicting satisfaction.
+
+i understood from this is exactly how real ML pipelines are built step by step, 
+from cleaning → feature creation → encoding → scaling → selection.
+Output
+<!-- Dataset created: (2000, 11)
+Feature scaling completed!
+Top features by F-regression test:
+                         feature     score  selected
+2                education_years  3.815697      True
+16                 interaction_3  3.815697      True
+13               overtime_worker  1.574038      True
+20                   log_commute  1.453457      True
+11                   high_earner  1.271184      True
+27              age_bins_encoded  0.907088      True
+8              education_premium  0.815430      True
+18                 interaction_5  0.613500      True
+10  education_income_interaction  0.608175      True
+23            age_groups_encoded  0.563783      True -->
